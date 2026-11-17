@@ -30,3 +30,6 @@ fastqc --outdir ./fastqc_output -t 4 /lustre/isaac24/proj/UTK0505/lcoope33/RNAse
 # summarize with multiqc
 multiqc ./fastqc_output
 ```
+
+## MultiQC results
+```/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data/multiqc_report.html```

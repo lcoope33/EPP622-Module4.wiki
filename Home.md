@@ -10,4 +10,5 @@ This project will complete a differential expression workflow on my own data set
 ## Environment Set-up
 
 ``conda create -n rnaseq multiqc fastqc star
-conda activate rnaseq``
+conda activate rnaseq
+``

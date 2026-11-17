@@ -3,8 +3,8 @@
 To view QC statistics run the following
 
 SLURM script: 
-
-``#!/bin/bash
+``
+#!/bin/bash
 #SBATCH --job-name=fastqc
 #SBATCH --account=ISAAC-UTK0377
 #SBATCH --nodes=1

@@ -3,7 +3,7 @@
 To view QC statistics run the following
 
 SLURM script: 
-``
+```bash
 #!/bin/bash
 #SBATCH --job-name=fastqc
 #SBATCH --account=ISAAC-UTK0377
@@ -29,4 +29,4 @@ fastqc --outdir ./fastqc_output -t 4 /lustre/isaac24/proj/UTK0505/lcoope33/RNAse
 
 # summarize with multiqc
 multiqc ./fastqc_output
-``
+```

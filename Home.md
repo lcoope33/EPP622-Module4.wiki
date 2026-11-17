@@ -6,3 +6,8 @@ This project will complete a differential expression workflow on my own data set
 
 1. Analyze RNAseq quality with fastqc and multiqc
 2. Map and count matching reads using STAR
+
+## Environment Set-up
+
+``conda create -n rnaseq multiqc fastqc star
+conda activate rnaseq``

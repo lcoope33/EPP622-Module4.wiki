@@ -16,6 +16,6 @@ conda activate rnaseq
 
 ## Data
 Data will be in a data directory
-``bash
+```bash
 /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data
 ```

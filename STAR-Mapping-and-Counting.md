@@ -25,10 +25,10 @@ mkdir -p Star_index
 STAR \
 --runMode genomeGenerate \
 --genomeDir ./Star_index \
---genomeFastaFiles /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data/*.fasta \
+--genomeFastaFiles /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/data/*.fna \
 --runThreadN 8 \
---genomeSAindexNbases 11 \
---sjdbGTFfile /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data/SG026_annotation.gtf \
+--genomeSAindexNbases 12 \
+--sjdbGTFfile /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/data/*.gff \
 --sjdbGTFtagExonParentTranscript Parent \
 --sjdbOverhang 149
 ```
@@ -64,7 +64,7 @@ eval "$(conda shell.bash hook)"
 conda activate rnaseq
 
 # Run star on each of the sequence sets
-for R1 in /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data/*1.fastq.gz
+for R1 in /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/data/*1.fastq.gz
 do
     # Get R2 name by switching the _1 with _2, retaining the full path
     R2="${R1/_1.fastq/_2.fastq}"

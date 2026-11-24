@@ -23,11 +23,11 @@ setwd("/lustre/isaac24/proj/UTK0505/mstaton1/rnaseq/4_deseq2")
 # load counts, metadata, and create deseq objects
 ################################################################################
 # Find our counts files
-count_files <- list.files("../3_featureCounts", pattern = "\\.counts\\.txt$",
+count_files <- list.files("../featurecounts", pattern = "\\.counts\\.txt$",
                           full.names = TRUE)
 
 # derive clean sample names from file names (strip path + suffix)
-sample_names <- gsub("\\.counts\\.txt$", "", basename(count_files))
+sample_names <- gsub("\\.\\.counts\\.txt$", "", basename(count_files))
 sample_names
 # featureCounts output format:
 #   line 1  = "# Program:featureCounts ..." comment (skip with comment.char)
@@ -163,3 +163,5 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 # now see the gene name of that point
 rownames(res)[idx]
 ```
+
+<img width="645" height="426" alt="image" src="https://github.com/user-attachments/assets/5a10e578-8a48-4551-944f-1145010efd70" />

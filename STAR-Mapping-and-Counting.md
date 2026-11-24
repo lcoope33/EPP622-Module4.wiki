@@ -1,4 +1,4 @@
-## Scripts
+## Star Scripts
 
 Set up a star index for the genome using the following SLURM script:
 
@@ -101,6 +101,51 @@ Flag meanings:
 |outSAMtype | output filetype (.sam or .bam) |
 |runThreadN | number of threads the program uses |
 |outTmpDir | temporary directory to be used by the program |
+
+##FeatureCount Scripts
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=featurecounts
+#SBATCH --account=ISAAC-UTK0377
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=10
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=0-2:00:00
+#SBATCH --output=counts.out
+#SBATCH --error=counts.err
+#SBATCH --mail-type=BEGIN,END,FAILED
+#SBATCH --mail-user=lcoope33@vols.utk.edu
+
+# Activate the conda environment
+eval "$(conda shell.bash hook)"
+conda activate rnaseq
+
+# Run star on each of the sequence sets
+for BAM in /lustre/isaac24/proj/UTK0505/YOURUSERID/rnaseq/2_star/*bam
+do
+
+    # Build a short sample name. ../02_star/Col_0h_rep1Aligned.sortedByCoord.out.bam
+    # Step 1: ${VAR##*/} removes everything up to and including the last "/", i.e. remove path
+    # Step 2: ${VAR%pattern} removes "pattern" from the END, leaving just the sample name
+    SAMPLE="${BAM##*/}"
+    SAMPLE="${SAMPLE%Aligned.sortedByCoord.out.bam}"
+
+    echo "$BAM $SAMPLE"
+
+    featureCounts \
+    -p \
+    -s 2 \
+    -T 8 \
+    -t gene \
+    -g ID \
+    -F GTF \
+    -a /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff \
+    -o ${SAMPLE}.counts.txt \
+    $BAM
+done
+```
 
 ## Outputs
 Mapping stats per sample can be found in *.Log.final.out 

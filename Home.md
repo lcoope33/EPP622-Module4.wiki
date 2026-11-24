@@ -1,6 +1,6 @@
 ## Project Overview
 
-This project will complete a differential expression workflow on my own data set of RNA seq reads of soybean foliar pathogen *Septoria glycines*. I only have one rep of data and three time points. The reference genome and annotation used will be from Cooper et al. (2026).
+This project will complete a differential expression workflow on 
 
 ## Project Objectives
 
@@ -17,5 +17,5 @@ conda activate rnaseq
 ## Data
 Data will be in a data directory
 ```bash
-/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/data
 ```

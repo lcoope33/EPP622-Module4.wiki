@@ -144,5 +144,5 @@ pathview(gene.data  = gene_list,
          species    = "ath")
 ```
 
-<img width="772" height="743" alt="image" src="https://github.com/user-attachments/assets/89e4fc79-eef3-4c8c-8439-c9802bdf6922" />
-<img width="772" height="743" alt="image" src="https://github.com/user-attachments/assets/8e408dcf-1d2e-4971-896c-a14cd4644a7e" />
+<img width="772" height="720" alt="image" src="https://github.com/user-attachments/assets/89e4fc79-eef3-4c8c-8439-c9802bdf6922" />
+<img width="772" height="730" alt="image" src="https://github.com/user-attachments/assets/8e408dcf-1d2e-4971-896c-a14cd4644a7e" />

@@ -14,24 +14,81 @@ library(DOSE)
 library(gage)
 library(pathview)
 library("org.At.tair.db", character.only = TRUE)
+library(AnnotationDbi)
+library(dplyr)
 
 # create a workding directory
-setwd(paste0("/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/GO"))
+setwd("/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/DeSeq2")
 
 # confirm you've loaded up the Arabidopsis Database for GO
 keytypes(org.At.tair.db)
 
 ############################################################
 # import DGE data
+# add gene name and description
 ############################################################
 # open the full results file from previous lab
-df = read.csv("../DeSeq2/star_featurecounts_results.csv", header=TRUE)
+df = read.csv("star_featurecounts_results.csv", header=TRUE)
 
 # rename the former row variable (called X by default) to "gene"
 names(df)[names(df) == "X"] <- "gene"
 
 # make a new gene names column ("Name") by stripping off the "gene-" prefix using gsub function
 df$Name <- sub("^gene-", "", df$gene)
+
+
+df <- merge(df, symbols, by.x = "Name", by.y = "TAIR", all.x = TRUE)
+
+anno <- AnnotationDbi::select(
+  org.At.tair.db,
+  keys      = unique(df$Name),
+  keytype   = "TAIR",
+  columns   = c("SYMBOL", "GENENAME")
+) %>%
+  group_by(TAIR) %>%
+  summarise(
+    gene_name        = paste(unique(na.omit(SYMBOL)), collapse = "; "),
+    gene_description = paste(unique(na.omit(GENENAME)), collapse = "; "),
+    .groups = "drop"
+  )
+
+df <- merge(df, anno, by.x = "Name", by.y = "TAIR", all.x = TRUE, sort = FALSE)
+df <- df[order(df$padj), ]  # or match back to your original order if preferred
+
+# replace empty strings (no annotation found) with NA
+df$gene_name[df$gene_name == ""] <- NA
+df$gene_description[df$gene_description == ""] <- NA
+
+## we need the symbols too
+symbols <- AnnotationDbi::select(
+  org.At.tair.db,
+  keys     = df$Name,
+  keytype  = "TAIR",
+  columns  = c("SYMBOL")
+) %>%
+  group_by(TAIR) %>%
+  summarise(symbol = paste(unique(na.omit(SYMBOL)), collapse = "; "), .groups = "drop")
+
+df <- merge(df, symbols, by.x = "Name", by.y = "TAIR", all.x = TRUE)
+
+write.csv(df, "star_featurecounts_results_annotated.csv", row.names = FALSE)
+
+# AT5G51990 CBF4
+# AT4G25480 CBF3
+# AT4G25470 CBF2
+# AT4G25490 CBF1
+# AT2G42530 COR15B
+# AT5G42900 COR27
+# AT4G33980 COR28
+# AT5G52310 COR78
+# AT2G42540 COR15
+# AT5G15970 COR6
+# AT1G20440 COR47
+
+
+############################################################
+# process df into a list of genes with log fold changes
+############################################################
 
 # manually make a list of the log2fold change values only
 l2f_gene_list <- df$log2FoldChange
@@ -47,22 +104,23 @@ length(l2f_gene_list)
 # sort the list from greatest to least log2fold change values (this is critical!)
 gene_list = sort(gene_list, decreasing = TRUE)
 
+write.csv(gene_list, "star_featurecounts_results_annotated_sort_by_log2.csv", row.names = FALSE )
 
 ############################################################
 # GO approach
 ############################################################
 # we want to see if GO terms found in our genes tend to cluster near the top or bottom of our list (recall we just sorted it)
 # ont = "ALL" means we want biological, molecular, and cellular terms
-# min and max GSS (gene set size) determine how small and large clusters of terms to 
+# min and max GSS (gene set size) determine how small and large clusters of terms to
 # the minGSS value here is rather low, but we have a stringent pvalueCutoff and use multiple testing correction (pAdjustMethod)
 
-gsea <- gseGO(geneList=gene_list, 
-              ont ="ALL", 
-              keyType = "TAIR",  
-              minGSSize = 10, 
-              maxGSSize = 1000, 
-              pvalueCutoff = 0.01, 
-              verbose = TRUE, 
+gsea <- gseGO(geneList=gene_list,
+              ont ="ALL",
+              keyType = "TAIR",
+              minGSSize = 10,
+              maxGSSize = 1000,
+              pvalueCutoff = 0.01,
+              verbose = TRUE,
               OrgDb = org.At.tair.db,
               pAdjustMethod = "BH")
 
@@ -75,7 +133,7 @@ ridgeplot(gsea) + labs(x = "enrichment distribution")
 #   p <- gseaplot(gsea, by = "all", title = gsea$Description[i], geneSetID = i)
 #   print(p)
 # }
-# 
+#
 # # grab a few terms and pull any relevant literature to show trends in findings
 # terms <- gsea$Description[1:4]
 # pmcplot(terms, 2010:2026, proportion=FALSE)
@@ -94,6 +152,7 @@ ridgeplot(gsea) + labs(x = "enrichment distribution")
 # colnames(result_df) <- names(kegg_df)
 # result_df <- tibble::rownames_to_column(result_df, var = "Name")
 # merged_df <- merge(df, result_df, by="Name", all.x=TRUE)
+
 
 
 ############################################################
@@ -143,8 +202,16 @@ pathview(gene.data  = gene_list,
          pathway.id = "ath04075",
          species    = "ath")
 ```
+<br><br>
+<img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/7d929939-ce85-4331-879c-c0c790b21bb6" />
+<br><br>
+Figure 1. Activated and suppressed genes representing upregulated and downregulated, respectively, genes in response to cold stress compared to a control temperature. Produced by gseGO <br><br>
 
-<img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/89e4fc79-eef3-4c8c-8439-c9802bdf6922" />
-<img width="640" height="510" alt="image" src="https://github.com/user-attachments/assets/8e408dcf-1d2e-4971-896c-a14cd4644a7e" />
-<img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/d158fdd2-1a52-45eb-ab0f-c033ef51747c" />
+<img width="640" height="510" alt="image" src="https://github.com/user-attachments/assets/f0aed82f-1e5a-4ae4-b11a-a5dc2cf8c1e2" />
+<br><br>
+Figure 2. Distribution of enrichment through the cold stressed treatment. Produced by gseGO <br><br>
+
+<img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/19ade151-0986-4af0-b17e-1b4db4472096" />
+<br><br>
+Figure 3. Activated and suppressed genes representing upregulated and downregulated, respectively, genes in response to ______ compared to a control temperature. Y-axis shows pathways form KEGG. Produced by gseKEGG
 

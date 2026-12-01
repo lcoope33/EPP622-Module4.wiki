@@ -163,12 +163,24 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 # now see the gene name of that point
 rownames(res)[idx]
 ```
-
+<br><br>
+Result tables of differentially expressed gene can be found at can be found at:
+```
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/DeSeq2/star_featurecounts_results.csv
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/DeSeq2/star_featurecounts_sig_results.csv
+```
+Significance is defined as padj < 0.05
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/5a10e578-8a48-4551-944f-1145010efd70" />
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/50414931-4719-428c-810f-103f1dbbe2e4" />
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/cac1c5ba-c5da-415c-b9f6-2e5fbe8dc9cb" />
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/32c7865a-aaa2-4541-8728-5d0108d93868" />
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/1555eb85-994f-49c3-8295-765d21bc1468" />
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/cfa6c9c7-135e-4a09-8340-15bcc9d3c0ca" />
 
 

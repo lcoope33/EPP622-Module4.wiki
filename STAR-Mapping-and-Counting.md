@@ -148,8 +148,37 @@ done
 ```
 
 ## Outputs
-Mapping stats per sample can be found in *.Log.final.out 
+Mapping stats per sample can be found in 
+```
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/star/*.Log.final.out 
+```
 
-Counting stats in *.ReadsPerGene.out.tab
+Counting stats in 
+```
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/star/*.ReadsPerGene.out.tab
+```
 
-Multiqc can be run on these files
+## Stats
+Run samtools stats and aggregate results with multiqc
+```
+mkdir -p stats
+
+for bamfile in *sorted.bam
+do
+    # Remove .sorted.bam from the filename to get the sample ID
+    SAMPLE=${bamfile%.sorted.bam}
+    echo $SAMPLE
+
+    samtools stats -@ 2 "$bamfile" > "stats/${SAMPLE}.stats.txt"
+    samtools flagstat -@ 2 "$bamfile" > "stats/${SAMPLE}.flagstat.txt"
+    samtools coverage "$bamfile" > "stats/${SAMPLE}.coverage.txt"
+
+done
+
+multiqc stats -o stats
+
+```
+MultiQC results at 
+```
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/star/stats
+```

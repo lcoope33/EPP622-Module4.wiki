@@ -1,6 +1,5 @@
+## R code
 
-
-R code
 ```bash
 #Lets tell R where to find all the packages then load them all up
 .libPaths(c("/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/R"))
@@ -164,6 +163,8 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 rownames(res)[idx]
 ```
 <br><br>
+## Results 
+
 Result tables of differentially expressed gene can be found at can be found at:
 ```
 /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/DeSeq2/star_featurecounts_results.csv
@@ -173,14 +174,24 @@ Significance is defined as padj < 0.05
 <br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/5a10e578-8a48-4551-944f-1145010efd70" />
 <br><br>
+Figure 1. Dispersion estimates for genes across samples following DESeq2 normalization and model fitting.
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/50414931-4719-428c-810f-103f1dbbe2e4" />
+<br><br>
+Figure 2. Principal component analysis (PCA) of variance-stabilized gene expression data, with samples colored by time point (0h and 3h).
 <br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/32c7865a-aaa2-4541-8728-5d0108d93868" />
 <br><br>
+Figure 3. Volcano plot showing differentially expressed genes based on log2 fold change and adjusted p-value. Genes with an absolute log2 fold change greater than 2 and an adjusted p-value below the significance threshold are highlighted according to the plot settings.
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/1555eb85-994f-49c3-8295-765d21bc1468" />
 <br><br>
+Figure 4. Normalized expression counts for the selected gene (gene-AT4G25480) across the 0h and 3h time points.
+<br><br>
 <img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/cfa6c9c7-135e-4a09-8340-15bcc9d3c0ca" />
-
+<br><br>
+Figure 5. Heatmap displaying normalized expression patterns of the top 20 significantly differentially expressed genes across samples, with hierarchical clustering of genes and samples.
+<br><br>
 
 
 

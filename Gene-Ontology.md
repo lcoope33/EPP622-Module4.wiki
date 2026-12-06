@@ -1,5 +1,4 @@
-
-R code
+## R code
 
 ```bash
 # Manually tell RStudio Server where to find the pre-installed R Packages
@@ -202,7 +201,10 @@ pathview(gene.data  = gene_list,
          pathway.id = "ath04075",
          species    = "ath")
 ```
+
 <br><br>
+## Results
+
 <img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/7d929939-ce85-4331-879c-c0c790b21bb6" />
 <br><br>
 Figure 1. Activated and suppressed genes representing upregulated and downregulated, respectively, genes in response to cold stress compared to a control temperature. Produced by gseGO <br><br>
@@ -213,5 +215,5 @@ Figure 2. Distribution of enrichment through the cold stressed treatment. Produc
 
 <img width="640" height="500" alt="image" src="https://github.com/user-attachments/assets/19ade151-0986-4af0-b17e-1b4db4472096" />
 <br><br>
-Figure 3. Activated and suppressed genes representing upregulated and downregulated, respectively, genes in response to ______ compared to a control temperature. Y-axis shows pathways form KEGG. Produced by gseKEGG
+Figure 3. Activated and suppressed genes representing upregulated and downregulated, respectively, genes in response to cold stress compared to a control temperature. Y-axis shows pathways form KEGG. Produced by gseKEGG
 

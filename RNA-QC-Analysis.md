@@ -1,3 +1,10 @@
+## Data Acquisition
+
+Raw FASTQ files were linked from the EPP 620 Module 4 data directory using 
+```
+ln -s *.fastq.gz /lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/data
+```
+
 ## RNA QC
 
 To view QC statistics run the following
@@ -32,6 +39,8 @@ multiqc ./fastqc_output
 ```
 
 ## MultiQC results
-```/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/data/multiqc_report.html```
+```/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/Test3_multiqc_report.html```
+
+MultiQC results showed that trimming was not necessary and the reads were suitable for downstream analysis. Sequencing depth ranged from approximately 24.9 to 28.5 million reads per file, with average read lengths of 144–145 bp, a consistent GC content of 46% across all samples, and average Phred scores ranging from 31 to 40.
 
 

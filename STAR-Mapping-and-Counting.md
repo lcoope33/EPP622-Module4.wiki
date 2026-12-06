@@ -180,5 +180,16 @@ multiqc stats -o stats
 ```
 MultiQC results at 
 ```
-/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/star/stats
+/lustre/isaac24/proj/UTK0505/lcoope33/RNAseq/Test3/star/stats/STAR_multiqc_report.html
 ```
+
+The results showed:
+
+| Sample      | Total Reads | Uniquely Mapped Reads (%) | Multimapped Reads (%)                  | Unmapped Reads (%)              |
+|-------------|-------------|---------------------------|----------------------------------------|---------------------------------|
+| Col_0h_rep1 | 52.0M       | ≈51.1M (100.0% reported)  | 7,341 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
+| Col_0h_rep2 | 52.8M       | ≈51.9M (100.0% reported)  | 7,468 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
+| Col_0h_rep3 | 49.7M       | ≈48.9M (100.0% reported)  | 7,039 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
+| Col_3h_rep1 | 53.8M       | ≈52.9M (100.0% reported)  | 7,595 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
+| Col_3h_rep2 | 57.0M       | ≈56.1M (100.0% reported)  | 8,090 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
+| Col_3h_rep3 | 50.2M       | ≈49.3M (100.0% reported)  | 7,089 MQ0 (~0.014%; reported as 0.0%)  | 0.0% reported; count not stated |
